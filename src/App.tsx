@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { createVin } from './Vin';
 import AtlasPanel from './AtlasPanel';
 import { chapters, type Place } from './content';
 
@@ -39,15 +40,9 @@ function createWorld(host:HTMLDivElement, onStatus:(s:string)=>void, onQuest:()=
  // Street lanterns, soot and scattered ash drift.
  for(let i=0;i<38;i++){const x=(rand()-.5)*180,z=(rand()-.5)*190;if(Math.abs(x-27)<11)continue;const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.14,5,6),darkStone);pole.position.set(x,2.5,z);scene.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.32,8,8),windowMat);lamp.position.set(x,5.2,z);scene.add(lamp);}
  const ashGeo=new THREE.BufferGeometry(), ashCount=900, positions=new Float32Array(ashCount*3);for(let i=0;i<ashCount;i++){positions[i*3]=(rand()-.5)*170;positions[i*3+1]=rand()*36;positions[i*3+2]=(rand()-.5)*170;}ashGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const ash=new THREE.Points(ashGeo,new THREE.PointsMaterial({color:'#b9a7a0',size:.12,transparent:true,opacity:.46}));scene.add(ash);
- // Player silhouette: dark-haired skaa thief with a many-strip mistcloak.
- const vin=new THREE.Group(); const skin=mat('#a66e50'),cloth=mat('#211d24'),leather=mat('#49352e'),hair=mat('#17151a');
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,5,8),cloth);torso.position.y=1.55;torso.castShadow=true;vin.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),skin);head.position.y=2.42;vin.add(head);
- const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.37,12,8,0,Math.PI*2,0,Math.PI*.56),hair);hairCap.position.y=2.55;hairCap.scale.set(1.05,1.1,1.05);vin.add(hairCap);
- for(let i=0;i<8;i++){const strand=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,.75,5),hair);strand.position.set((i-3.5)*.085,2.25,-.22);strand.rotation.x=-.28;vin.add(strand);}
- const legs:THREE.Mesh[]=[];for(let s of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.75,4,6),leather);leg.position.set(s*.22,.58,0);vin.add(leg);legs.push(leg);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.62,4,6),cloth);arm.position.set(s*.57,1.62,0);arm.rotation.z=s*.12;vin.add(arm);}
- for(let i=0;i<19;i++){const ribbon=new THREE.Mesh(new THREE.PlaneGeometry(.18,2.25+rand()*.5),new THREE.MeshStandardMaterial({color:i%3===0?'#3b333c':'#17151c',side:THREE.DoubleSide,roughness:1}));ribbon.position.set((i-9)*.12,1.25,-.24);ribbon.rotation.y=(i-9)*.035;ribbon.rotation.x=-.12;vin.add(ribbon);}
- vin.position.set(-2,0,9);scene.add(vin);
+ // Detailed player character: Vin, built as a modular procedural model.
+ const {vin,legs}=createVin();
+
  // Named locals make the streets feel inhabited and provide the first interaction targets.
  const interactables:{name:string;kind:string;position:THREE.Vector3;line:string}[]=[];
  const locals=[{name:'Street Urchin',x:-5,z:7,line:'“You looking for someone? Camon’s lot? Never heard of them.”'},{name:'Mara Venn',x:5,z:12,line:'“If you want a quiet drink, try the Black River. If you want trouble, keep asking questions.”'},{name:'Sella',x:-13,z:17,line:'“Ashcakes are two clips. Three if you want the gossip with them.”'},{name:'Dockhand Harl',x:18,z:5,line:'“The river patrol changed shifts. Nobody told the crews why.”'},{name:'Ministry Clerk',x:-24,z:-9,line:'“This office is closed. Move along.”'}];
