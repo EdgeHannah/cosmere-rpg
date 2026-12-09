@@ -11,7 +11,7 @@ export function createVin(): { vin: THREE.Group; legs: THREE.Mesh[] } {
     ctx.fillStyle=kind==='skin'?'#b77e62':'#29252e'; ctx.fillRect(0,0,256,256);
     let seed=kind==='skin'?871:1931;
     const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-    for(let i=0;i<kind==='skin'?1900:6200;i++){
+    for(let i=0;i<(kind==='skin'?1900:6200);i++){
       const x=rnd()*256,y=rnd()*256,r=kind==='skin'?.35+rnd()*1.1:.25+rnd()*.65;
       const alpha=kind==='skin'?.025+rnd()*.075:.035+rnd()*.12;
       ctx.fillStyle=kind==='skin'?(rnd()>.5?'rgba(75,39,34,'+alpha+')':'rgba(245,190,151,'+alpha+')'):(rnd()>.5?'rgba(125,112,130,'+alpha+')':'rgba(0,0,0,'+alpha+')');
