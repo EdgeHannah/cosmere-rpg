@@ -42,6 +42,7 @@ function createWorld(host:HTMLDivElement, onStatus:(s:string)=>void, onQuest:()=
  const ashGeo=new THREE.BufferGeometry(), ashCount=900, positions=new Float32Array(ashCount*3);for(let i=0;i<ashCount;i++){positions[i*3]=(rand()-.5)*170;positions[i*3+1]=rand()*36;positions[i*3+2]=(rand()-.5)*170;}ashGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const ash=new THREE.Points(ashGeo,new THREE.PointsMaterial({color:'#b9a7a0',size:.12,transparent:true,opacity:.46}));scene.add(ash);
  // Detailed player character: Vin, built as a modular procedural model.
  const {vin,legs}=createVin();
+ scene.add(vin);
 
  // Named locals make the streets feel inhabited and provide the first interaction targets.
  const interactables:{name:string;kind:string;position:THREE.Vector3;line:string}[]=[];
