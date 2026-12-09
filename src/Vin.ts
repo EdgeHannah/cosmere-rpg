@@ -168,6 +168,6 @@ export function createVin(): { vin: THREE.Group; legs: THREE.Mesh[] } {
     const panel=add(vin,new THREE.Mesh(new THREE.PlaneGeometry(.72,1.75,5,12),new THREE.MeshStandardMaterial({color:'#211e26',roughness:1,side:THREE.DoubleSide})),s*.37,1.10,-.30);
     panel.rotation.x=-.10;panel.rotation.z=s*.12;
   }
-  vin.position.set(-2,0,9);
+  vin.position.set(-2,0,-4);
   return {vin,legs};
 }
