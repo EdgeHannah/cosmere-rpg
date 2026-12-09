@@ -1,16 +1,17 @@
 # Roadmap
 
 ## Now — Foundation
-- [x] Private GitHub repository and source control
+- [x] Public GitHub repository and source control (GitHub Free Pages requirement)
 - [x] React / TypeScript / Vite / Three.js scaffold
 - [x] Initial mobile viewport and touch-control prototype
-- [ ] Import original Floot source and generated art
-- [ ] Production build and hosted preview
+- [x] GitHub Pages workflow and live hosted URL
+- [ ] Export and import original Floot source and generated art
+- [ ] Verify parity against the Floot reference
 
 ## Vertical slice — Luthadel
 - [ ] Replace procedural Vin placeholder with production character asset and rig
-- [ ] Correct movement/camera controls; add pinch zoom and camera mode toggle
-- [ ] Build authored Luthadel district blockout and landmark geography
+- [ ] Add and verify pinch zoom, camera mode toggle and refined mobile controls
+- [ ] Build authored Luthadel district layout and landmark geography
 - [ ] Street-level detail pass: paving, soot, ash, signs, stalls, lanterns, carts
 - [ ] Enterable hideout, tavern, shop and Ministry precinct
 - [ ] First quest: find Camon's crew
@@ -35,3 +36,5 @@
 - [ ] Add other Cosmere worlds as separate playable regions
 - [ ] Cognitive Realm as connective layer
 - [ ] Unlock worldhopping
+
+The current Pages deployment is a playable technical scaffold, not the completed vertical slice. Do not mark content or feature parity complete until it has been ported and tested on the hosted build.
