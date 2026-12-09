@@ -13,7 +13,7 @@ export function createVin(): { vin: THREE.Group; legs: THREE.Mesh[] } {
   const hairLight = mat('#292129');
   const metal = mat('#76604a', .48, .55);
   const add = <T extends THREE.Object3D>(parent: THREE.Object3D, object: T, x=0, y=0, z=0): T => {
-    object.position.set(x,y,z); object.castShadow = true; object.receiveShadow = true; parent.add(object); return object;
+    object.position.set(x,y,z); if (object instanceof THREE.Mesh) { object.castShadow = true; object.receiveShadow = true; } parent.add(object); return object;
   };
   const sphere = (parent: THREE.Object3D, material: THREE.Material, x:number,y:number,z:number,sx:number,sy:number,sz:number) => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(1,24,18), material);
