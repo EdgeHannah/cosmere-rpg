@@ -14,7 +14,10 @@
 - [ ] Build authored Luthadel district layout and landmark geography
 - [ ] Street-level detail pass: paving, soot, ash, signs, stalls, lanterns, carts
 - [ ] Enterable hideout, tavern, shop and Ministry precinct
-- [ ] First quest: find Camon's crew
+- [x] Add opening objective and six-chapter campaign journal structure
+- [x] Add searchable city atlas with 27 original establishments
+- [x] Add first named street NPCs and proximity dialogue interactions
+- [ ] Turn the opening objective into a fully playable quest chain
 - [ ] Dialogue, interaction prompts, NPC reactions and save state
 
 ## Campaign
