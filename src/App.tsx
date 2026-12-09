@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import AtlasPanel from './AtlasPanel';
-import type { Place } from './content';
+import { chapters, type Place } from './content';
 
 type Engine = { move:(x:number,y:number)=>void; look:(x:number,y:number)=>void; zoom:(n:number)=>void; interact:()=>void; dispose:()=>void };
 function createWorld(host:HTMLDivElement, onStatus:(s:string)=>void):Engine {
@@ -76,7 +76,7 @@ export default function App(){
  <div className="bottom-left"><div className="portrait">V</div><div className="vitals"><b>VIN</b><div className="bar health"><i/></div><small>LEVEL 01 · SKAA THIEF</small></div></div>
  <div className="controls"><div className="joystick" ref={joy} onPointerDown={e=>{e.stopPropagation();(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);joyMove(e);}} onPointerMove={e=>{if(e.buttons)joyMove(e);}} onPointerUp={()=>engine.current?.move(0,0)} onPointerCancel={()=>engine.current?.move(0,0)}><span/></div><div className="actions"><button onClick={()=>engine.current?.zoom(-1.5)}>＋</button><button onClick={()=>engine.current?.zoom(1.5)}>−</button><button className="action-main" onClick={()=>engine.current?.interact()}>E</button></div></div>
  <div className="bottom-right"><span>DRAG TO LOOK</span><span>WASD / ARROWS TO MOVE</span></div>
- {menu&&<aside className="menu-panel"><button className="close" onClick={()=>setMenu(false)}>×</button><small>CAMPAIGN JOURNAL</small><h2>The Final Empire</h2><button className="atlas-menu-link" onClick={()=>{setAtlas(true);setMenu(false);}}>OPEN CITY ATLAS · 27 PLACES</button><p>Chapter One</p><button className={chapter==='A Crew of Thieves'?'selected':''} onClick={()=>setChapter('A Crew of Thieves')}>01 · A Crew of Thieves</button><button onClick={()=>setStatus('Chapter locked — complete the opening scene first.')}>02 · The Survivor <em>LOCKED</em></button><button onClick={()=>setStatus('Chapter locked.')}>03 · Lessons in Metal <em>LOCKED</em></button><hr/><p className="note">Original connective scenes and dialogue. Canon events remain intact.</p></aside>}
+ {menu&&<aside className="menu-panel"><button className="close" onClick={()=>setMenu(false)}>×</button><small>CAMPAIGN JOURNAL</small><h2>The Final Empire</h2><button className="atlas-menu-link" onClick={()=>{setAtlas(true);setMenu(false);}}>OPEN CITY ATLAS · 27 PLACES</button><p>Campaign chapters</p>{chapters.map((item,index)=><button key={item.id} className={chapter===item.title?'selected':''} onClick={()=>{if(index===0){setChapter(item.title);setStatus(item.objective);}else setStatus('Chapter locked — continue the opening story first.');}}>{String(item.id).padStart(2,'0')} · {item.title}{index>0&&<em>LOCKED</em>}</button>)}<hr/><p className="note">Original connective scenes and dialogue. Canon events remain intact.</p></aside>}
  {atlas&&<AtlasPanel onClose={()=>setAtlas(false)} onTravel={(place:Place)=>{setStatus(`Destination set: ${place.name} · ${place.district}`);setAtlas(false);}}/>}<div className="toast">{status}</div>
  </main>;
 }
